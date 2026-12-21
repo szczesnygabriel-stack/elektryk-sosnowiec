@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pogotowie Elektryczne 24h Sosnowiec | Usługi Elektryczne – 502 618 492</title>
+  <meta name="description" content="Elektryk i pogotowie elektryczne 24h w Sosnowcu i Zagłębiu Dąbrowskim. Usuwanie awarii, instalacje, rozdzielnice, pomiary ochronne, podłączanie płyt indukcyjnych. Zadzwoń: 502 618 492.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="Pogotowie Elektryczne 24h – Sosnowiec i Zagłębie">
+  <meta property="og:description" content="Awaria prądu? Zadzwoń całą dobę: 502 618 492. Elektryk z uprawnieniami SEP.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Saira Condensed"', 'Impact', 'sans-serif'],
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navy: { 950: '#0b1220', 900: '#101a2e', 800: '#17233b', 700: '#22324f' },
+            volt: { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b' },
+            alarm: { 500: '#ef4444', 600: '#dc2626' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Saira Condensed', Impact, sans-serif; }
+    html { scroll-padding-top: 90px; }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 55% 60% at 90% 0%, rgba(245,158,11,.25), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 0% 100%, rgba(239,68,68,.12), transparent 70%),
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 44px 44px,
+        #0b1220;
+    }
+    .bolt-mark { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 520px; height: 520px; opacity: .07; pointer-events: none; }
+    .pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+    @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.35); } }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .2s ease; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pulse-dot { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-300 antialiased selection:bg-volt-400 selection:text-navy-950">
+
+  <!-- NAWIGACJA -->
+  <header class="fixed inset-x-0 top-0 z-50 bg-navy-950/92 backdrop-blur border-b border-navy-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0" aria-label="Usługi Elektryczne – strona główna">
+        <span class="w-10 h-10 rounded bg-volt-400 text-navy-950 flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-6 h-6" fill="currentColor"></i>
+        </span>
+        <span class="leading-none min-w-0">
+          <span class="block font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide truncate">Usługi Elektryczne</span>
+          <span class="block text-[11px] text-volt-400 tracking-wider">Pogotowie Elektryczne 24h</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Główna nawigacja">
+        <a href="#uslugi" class="hover:text-volt-400 transition-colors">Usługi</a>
+        <a href="#zaufanie" class="hover:text-volt-400 transition-colors">Dlaczego my</a>
+        <a href="#faq" class="hover:text-volt-400 transition-colors">Pytania</a>
+        <a href="#kontakt" class="hover:text-volt-400 transition-colors">Kontakt</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="tel:+48502618492" class="inline-flex items-center gap-2 bg-alarm-600 hover:bg-alarm-500 text-white font-bold px-3 sm:px-4 py-2.5 rounded text-sm transition-colors">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Zadzwoń 24h: 502 618 492</span>
+          <span class="sm:hidden">Zadzwoń 24h</span>
+        </a>
+        <button id="menu-btn" type="button" class="lg:hidden p-2.5 rounded border border-navy-700 hover:border-volt-400 transition-colors" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="hidden lg:hidden border-t border-navy-700 bg-navy-950" aria-label="Menu mobilne">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-col">
+        <a href="#uslugi" class="mobile-link py-3 border-b border-navy-800 font-medium">Usługi</a>
+        <a href="#zaufanie" class="mobile-link py-3 border-b border-navy-800 font-medium">Dlaczego my</a>
+        <a href="#faq" class="mobile-link py-3 border-b border-navy-800 font-medium">Pytania</a>
+        <a href="#kontakt" class="mobile-link py-3 font-medium">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero-bg relative overflow-hidden pt-[72px] border-b border-navy-700">
+      <svg class="bolt-mark hidden md:block" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true">
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+      </svg>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 md:pt-24 md:pb-28">
+        <p class="inline-flex items-center gap-2.5 bg-alarm-600/15 border border-alarm-500/50 text-red-300 text-sm font-semibold px-3.5 py-1.5 rounded-full mb-7">
+          <span class="pulse-dot w-2.5 h-2.5 rounded-full bg-alarm-500"></span>
+          Pogotowie 24h, przyjmujemy zgłoszenia całą dobę
+        </p>
+        <h1 class="font-display font-extrabold text-white uppercase leading-[0.95] tracking-tight text-5xl sm:text-7xl md:text-8xl max-w-4xl">
+          Zgasło światło? <span class="text-volt-400">Dzwoń. Przyjedziemy.</span>
+        </h1>
+        <p class="mt-7 max-w-2xl text-lg text-slate-300 leading-relaxed">
+          Elektryk z uprawnieniami SEP w Sosnowcu i całym Zagłębiu Dąbrowskim. Usuwamy awarie w domach, mieszkaniach i firmach, a poza awariami wykonujemy instalacje, rozdzielnice i pomiary.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <a href="tel:+48502618492" class="inline-flex items-center justify-center gap-3 bg-alarm-600 hover:bg-alarm-500 text-white font-bold text-lg px-8 py-4 rounded transition-colors shadow-lg shadow-alarm-600/30">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+            Awaria? Zadzwoń 24h: 502 618 492
+          </a>
+          <a href="#uslugi" class="inline-flex items-center justify-center gap-2 bg-volt-400 hover:bg-volt-300 text-navy-950 font-bold text-lg px-8 py-4 rounded transition-colors">
+            <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+            Zobacz usługi
+          </a>
+        </div>
+        <p class="mt-6 text-sm text-slate-400 flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-volt-400"></i>
+          Obsługujemy Sosnowiec i całe Zagłębie Dąbrowskie
+        </p>
+      </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section id="uslugi" class="py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-14">
+          <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight">Trzy obszary, jeden elektryk</h2>
+          <p class="mt-4 text-slate-400 text-lg">Od nagłej awarii po planowaną modernizację instalacji. Wybierz to, czego potrzebujesz.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+
+          <!-- Pogotowie -->
+          <article class="bg-navy-900 border border-alarm-500/60 rounded-lg p-7 flex flex-col relative">
+            <span class="absolute -top-3.5 left-7 inline-flex items-center gap-2 bg-alarm-600 text-white text-xs font-bold px-3 py-1 rounded">
+              <span class="pulse-dot w-2 h-2 rounded-full bg-white"></span> Pogotowie 24/7
+            </span>
+            <span class="w-14 h-14 rounded bg-alarm-600/15 text-red-400 flex items-center justify-center mb-5 mt-2">
+              <i data-lucide="siren" class="w-7 h-7"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl leading-tight mb-5">Pogotowie Elektryczne</h3>
+            <ul class="space-y-3.5 flex-1">
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Szybkie usuwanie awarii elektrycznych w domach, mieszkaniach i firmach</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Naprawa spalonych bezpieczników i rozdzielnic</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Lokalizacja zwarć i przerw w obwodach</span></li>
+            </ul>
+            <a href="tel:+48502618492" class="mt-8 inline-flex items-center justify-center gap-2 bg-alarm-600 hover:bg-alarm-500 text-white font-bold px-5 py-3.5 rounded transition-colors">
+              <i data-lucide="phone-call" class="w-5 h-5"></i> Zadzwoń 24h
+            </a>
+          </article>
+
+          <!-- Instalacje -->
+          <article class="bg-navy-900 border border-navy-700 border-t-4 border-t-volt-400 rounded-lg p-7 flex flex-col">
+            <span class="w-14 h-14 rounded bg-volt-400/10 text-volt-400 flex items-center justify-center mb-5">
+              <i data-lucide="plug-zap" class="w-7 h-7"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl leading-tight mb-5">Instalacje elektryczne i modernizacje</h3>
+            <ul class="space-y-3.5 flex-1">
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Montaż i wymiana instalacji elektrycznych w mieszkaniach, domach jednorodzinnych i lokalach</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Modernizacja i wymiana skrzynek bezpiecznikowych (rozdzielnic)</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Montaż oświetlenia LED, gniazdek, włączników i domofonów</span></li>
+            </ul>
+            <a href="tel:+48502618492" class="mt-8 inline-flex items-center justify-center gap-2 border border-slate-500 hover:border-volt-400 hover:text-volt-400 text-white font-semibold px-5 py-3.5 rounded transition-colors">
+              <i data-lucide="phone" class="w-5 h-5"></i> Zapytaj o wycenę
+            </a>
+          </article>
+
+          <!-- Pomiary -->
+          <article class="bg-navy-900 border border-navy-700 border-t-4 border-t-volt-400 rounded-lg p-7 flex flex-col">
+            <span class="w-14 h-14 rounded bg-volt-400/10 text-volt-400 flex items-center justify-center mb-5">
+              <i data-lucide="gauge" class="w-7 h-7"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-3xl leading-tight mb-5">Pomiary i podłączenia AGD</h3>
+            <ul class="space-y-3.5 flex-1">
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Pomiary ochronne instalacji elektrycznych, m.in. do odbiorów budynków i ubezpieczeń</span></li>
+              <li class="flex gap-3"><i data-lucide="check" class="w-5 h-5 text-volt-400 shrink-0 mt-0.5"></i><span>Podłączanie płyt indukcyjnych z podbiciem gwarancji (uprawnienia SEP)</span></li>
+            </ul>
+            <a href="tel:+48502618492" class="mt-8 inline-flex items-center justify-center gap-2 border border-slate-500 hover:border-volt-400 hover:text-volt-400 text-white font-semibold px-5 py-3.5 rounded transition-colors">
+              <i data-lucide="phone" class="w-5 h-5"></i> Umów termin
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DLACZEGO WARTO NAM ZAUFAĆ -->
+    <section id="zaufanie" class="py-20 md:py-28 bg-navy-900 border-y border-navy-700">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight mb-14 max-w-2xl">Dlaczego warto nam zaufać</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-navy-950 border border-navy-700 rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-volt-400 text-navy-950 flex items-center justify-center mb-5">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Uprawnienia SEP</h3>
+            <p class="text-slate-400 leading-relaxed">Pracujemy z uprawnieniami SEP, więc wykonujemy instalacje, pomiary i podłączenia zgodnie z przepisami. To podstawa przy odbiorach i gwarancjach.</p>
+          </div>
+          <div class="bg-navy-950 border border-navy-700 rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-volt-400 text-navy-950 flex items-center justify-center mb-5">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Szybki dojazd w Sosnowcu</h3>
+            <p class="text-slate-400 leading-relaxed">Działamy lokalnie, z bazą w Sosnowcu. Dojeżdżamy też do pozostałych miast Zagłębia Dąbrowskiego. Przy zgłoszeniu podasz adres, a my powiemy, kiedy będziemy.</p>
+          </div>
+          <div class="bg-navy-950 border border-navy-700 rounded-lg p-7">
+            <span class="w-12 h-12 rounded bg-volt-400 text-navy-950 flex items-center justify-center mb-5">
+              <i data-lucide="badge-check" class="w-6 h-6"></i>
+            </span>
+            <h3 class="font-display font-bold text-white text-2xl mb-2">Gwarancja na wykonane prace</h3>
+            <p class="text-slate-400 leading-relaxed">Za swoją robotę odpowiadamy. Jeśli po naprawie lub montażu coś nie działa jak trzeba, wracamy i poprawiamy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 md:py-28">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight mb-12">Najczęstsze pytania</h2>
+
+        <div class="space-y-3">
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Czy podbijacie gwarancję na płytę indukcyjną?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Tak. Podłączamy płyty indukcyjne z uprawnieniami SEP i podbijamy gwarancję. Producenci zwykle wymagają, żeby montaż wykonała osoba z uprawnieniami, więc po podłączeniu masz dokument potrzebny do ewentualnej reklamacji.</div>
+          </details>
+
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Jak szybko dojeżdżacie do awarii?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Czas dojazdu zależy od tego, w którym miejscu Zagłębia jesteś i ile zgłoszeń mamy w danej chwili. Zadzwoń pod 502 618 492, podaj adres i opisz awarię, a od razu powiemy, kiedy możemy być na miejscu.</div>
+          </details>
+
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Czy pracujecie w nocy, w weekendy i święta?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Pogotowie elektryczne działa całą dobę, 7 dni w tygodniu. Pod numerem alarmowym możesz zgłosić awarię także w nocy i w święta.</div>
+          </details>
+
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Co zrobić, zanim przyjedzie elektryk?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Jeśli czujesz swąd spalenizny, widzisz iskry lub dym, wyłącz główny wyłącznik w rozdzielnicy i nie dotykaj uszkodzonych urządzeń. Przy ogniu lub zagrożeniu życia najpierw zadzwoń na numer alarmowy 112. Nie naprawiaj instalacji samodzielnie.</div>
+          </details>
+
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Do czego potrzebne są pomiary ochronne?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Pomiary ochronne potwierdzają, że instalacja jest bezpieczna. Wymagają ich m.in. odbiory budynków, a często także ubezpieczyciele. Po pomiarach dostajesz protokół.</div>
+          </details>
+
+          <details class="group bg-navy-900 border border-navy-700 rounded-lg open:border-volt-400/60">
+            <summary class="flex items-center justify-between gap-4 p-5 font-semibold text-white">
+              <span>Ile kosztuje usługa?</span>
+              <i data-lucide="plus" class="faq-icon w-5 h-5 text-volt-400 shrink-0"></i>
+            </summary>
+            <div class="px-5 pb-5 text-slate-400 leading-relaxed">Cena zależy od rodzaju prac i zakresu. Zadzwoń i opisz, co się dzieje. Podamy wycenę przed rozpoczęciem pracy, żebyś wiedział, za co płacisz.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="py-20 md:py-28 bg-navy-900 border-t border-navy-700">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 class="font-display font-bold text-white uppercase text-4xl sm:text-5xl tracking-tight mb-14 max-w-2xl">Kontakt i dojazd</h2>
+
+        <div class="grid lg:grid-cols-5 gap-8">
+          <div class="lg:col-span-2 space-y-4">
+            <a href="tel:+48502618492" class="flex items-center gap-4 bg-alarm-600 hover:bg-alarm-500 rounded-lg p-5 transition-colors">
+              <span class="w-12 h-12 rounded bg-white/15 text-white flex items-center justify-center shrink-0"><i data-lucide="phone-call" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-red-100">Telefon alarmowy 24h</span>
+                <span class="block font-display font-bold text-white text-4xl leading-tight">502 618 492</span>
+              </span>
+            </a>
+
+            <div class="flex items-center gap-4 bg-navy-950 border border-navy-700 rounded-lg p-5">
+              <span class="w-12 h-12 rounded bg-volt-400/10 text-volt-400 flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-slate-400">Siedziba</span>
+                <span class="block text-white font-semibold">ul. Stefana Batorego<br>41-200 Sosnowiec</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 bg-navy-950 border border-navy-700 rounded-lg p-5">
+              <span class="w-12 h-12 rounded bg-volt-400/10 text-volt-400 flex items-center justify-center shrink-0"><i data-lucide="route" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-slate-400">Obsługiwany obszar</span>
+                <span class="block text-white font-semibold">Sosnowiec i całe Zagłębie Dąbrowskie</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-4 bg-navy-950 border border-navy-700 rounded-lg p-5">
+              <span class="w-12 h-12 rounded bg-volt-400/10 text-volt-400 flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-6 h-6"></i></span>
+              <span>
+                <span class="block text-sm text-slate-400">Pogotowie elektryczne</span>
+                <span class="block text-white font-semibold">24 godziny na dobę, 7 dni w tygodniu</span>
+              </span>
+            </div>
+
+            <a href="https://www.google.com/maps/dir/?api=1&destination=ul.+Stefana+Batorego,+41-200+Sosnowiec" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center gap-2 bg-volt-400 hover:bg-volt-300 text-navy-950 font-bold px-5 py-4 rounded transition-colors">
+              <i data-lucide="navigation" class="w-5 h-5"></i> Wyznacz trasę
+            </a>
+          </div>
+
+          <div class="lg:col-span-3 rounded-lg overflow-hidden border border-navy-700 min-h-[320px]">
+            <iframe
+              title="Mapa: ul. Stefana Batorego, 41-200 Sosnowiec"
+              src="https://www.google.com/maps?q=ul.+Stefana+Batorego,+41-200+Sosnowiec&output=embed"
+              class="w-full h-full min-h-[320px] lg:min-h-[480px] border-0"
+              style="filter: grayscale(.35) contrast(1.05);"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="bg-navy-950 border-t border-navy-700 py-8 pb-24 sm:pb-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500">
+      <p>© 2026 Usługi Elektryczne • Pogotowie Elektryczne 24h, Sosnowiec</p>
+      <a href="tel:+48502618492" class="text-volt-400 hover:text-volt-300 font-semibold">502 618 492</a>
+    </div>
+  </footer>
+
+  <!-- Stały przycisk alarmowy na telefonach -->
+  <a href="tel:+48502618492" class="sm:hidden fixed bottom-4 inset-x-4 z-40 inline-flex items-center justify-center gap-2 bg-alarm-600 active:bg-alarm-500 text-white font-bold text-base px-5 py-4 rounded-lg shadow-xl shadow-black/50">
+    <i data-lucide="phone-call" class="w-5 h-5"></i> Awaria? Zadzwoń 24h
+  </a>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script>
+    // Ikony Lucide
+    if (window.lucide) { lucide.createIcons(); }
+
+    // Menu mobilne
+    (function () {
+      var btn = document.getElementById('menu-btn');
+      var menu = document.getElementById('mobile-menu');
+      if (!btn || !menu) return;
+      function toggle(open) {
+        menu.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+      }
+      btn.addEventListener('click', function () {
+        toggle(menu.classList.contains('hidden'));
+      });
+      menu.querySelectorAll('.mobile-link').forEach(function (l) {
+        l.addEventListener('click', function () { toggle(false); });
+      });
+    })();
+  </script>
+</body>
+</html>
